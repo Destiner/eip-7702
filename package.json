@@ -7,6 +7,12 @@
     "build": "vocs build",
     "build:cloudflare": "BUILD_TARGET=cloudflare vocs build && cp dist/public/assets/md/*.md dist/public/",
     "preview": "vocs preview",
+    "lint": "oxlint --max-warnings=0 .",
+    "lint:fix": "bun run lint --fix",
+    "format": "oxfmt --write '**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'",
+    "format:check": "oxfmt --check '**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run lint && bun run format:check && bun run typecheck && bun run build",
     "smoke:cloudflare": "node scripts/smoke-cloudflare.mjs"
   },
   "dependencies": {
@@ -18,7 +24,8 @@
     "waku": "1.0.0-beta.6"
   },
   "devDependencies": {
-    "prettier": "^3.3.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "viem": "^2.21.40"
   }
 }

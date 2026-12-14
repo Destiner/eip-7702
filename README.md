@@ -14,6 +14,10 @@ bun install
 bun run dev
 ```
 
+Run `bun run check` for lint, formatting, typecheck, and production build checks.
+Use `bun run lint:fix` and `bun run format` to fix project JS/TS/TSX files;
+Markdown/MDX content and generated files are excluded.
+
 To create a production build:
 
 ```sh
