@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "builtin": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/.vocs/**",
+    "docs/pages.gen.ts"
+  ],
+  "overrides": [
+    {
+      "files": ["worker.ts"],
+      "env": {
+        "browser": true
+      }
+    }
+  ]
+}
